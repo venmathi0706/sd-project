@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Gap Analysis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F8FAFC;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: #D9EAFD;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #333;
+        }
+        .score {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .list {
+            text-align: left;
+            margin-top: 10px;
+        }
+        .list h3 {
+            color: #007bff;
+        }
+        .list ul {
+            background: #BCCCDC;
+            padding: 10px;
+            border-radius: 5px;
+            list-style-type: none;
+        }
+        .list ul li {
+            padding: 5px;
+            font-size: 16px;
+        }
+        .code-box {
+            background: #f3f3f3;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-family: monospace;
+            text-align: left;
+            white-space: pre-wrap;
+        }
+        .btn {
+            margin-top: 20px;
+            padding: 10px 15px;
+            font-size: 16px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Skill Gap Analysis</h2>
+        <div class="score" id="scoreDisplay"></div>
+
+        <div class="list">
+            <h3>✅ Strengths</h3>
+            <ul id="strengthsList"></ul>
+        </div>
+
+        <div class="list">
+            <h3>⚠️ Areas for Improvement</h3>
+            <ul id="weaknessesList"></ul>
+        </div>
+
+        <div class="list">
+            <h3>🖥 Correct Code Solutions</h3>
+            <div id="codeSolutions"></div>
+        </div>
+
+        <button class="btn" onclick="restartAssessment()">Retry Assessment</button>
+    </div>
+
+    <script>
+        function loadResults() {
+            let score = localStorage.getItem("score") || 0;
+            let strengths = JSON.parse(localStorage.getItem("strengths")) || [];
+            let weaknesses = JSON.parse(localStorage.getItem("weaknesses")) || [];
+            let codingSolutions = JSON.parse(localStorage.getItem("codingSolutions")) || {};
+
+            document.getElementById("scoreDisplay").innerText = `Your Total Score: ${score} / 30`;
+
+            let strengthsList = document.getElementById("strengthsList");
+            let weaknessesList = document.getElementById("weaknessesList");
+            let codeSolutionsDiv = document.getElementById("codeSolutions");
+
+            strengthsList.innerHTML = strengths.length > 0 ? strengths.map(q => `<li>${q}</li>`).join('') : "<li>No strengths identified.</li>";
+            weaknessesList.innerHTML = weaknesses.length > 0 ? weaknesses.map(q => `<li>${q}</li>`).join('') : "<li>Great job! No weaknesses found.</li>";
+
+            let codeHtml = "";
+            for (let question in codingSolutions) {
+                codeHtml += `<h4>${question}</h4><pre class="code-box">${codingSolutions[question]}</pre>`;
+            }
+            codeSolutionsDiv.innerHTML = codeHtml || "<p>No coding solutions to show.</p>";
+        }
+
+        function restartAssessment() {
+            localStorage.clear();
+            window.location.href = "ques.html";
+        }
+
+        window.onload = loadResults;
+    </script>
+
+</body>
+</html>
